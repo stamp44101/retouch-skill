@@ -15,3 +15,16 @@
 - A long dress or maxi skirt, with the hem near or out of frame. Trousers passed (Camo).
 - Using the face crop for 3-4-Side from the start. With the full sheet, 3-4-Side has now passed 4 sets in a row and failed 2 (the first two). Leaning: keep the full sheet, face crop only as the fallback.
 - Whether GPT 2.6 retouches look the same as GPT 2 across a whole set.
+
+
+## v0.2 (proposed) — 2026-11-27
+Sets: Pink Clara × Kristy, Blue Julia Mini × Kristy, Cocoa Quinn Midi × Claire, White Julia Mini × Claire; 5 angles each.
+- RETOUCH: 21 runs, 20 pass first try. White Julia Close-up copied the ponytail; the face-crop rerun passed.
+- White BG SWAP (ref BG_Ref_S15): 24 runs, 18 pass. Fails: dark/black backdrop 4, zoomed out or new set 2. Two angles (White Julia 3-4-Side, Blue Julia Close-up) failed twice and used the whiten-only fallback.
+- Garment ΔE vs sRGB original, median of 20 (evaluator: MediaPipe clothes class, separate from the SegFormer mask used to fix):
+  | | legacy retouch | legacy final | v0.2 Output 1 | v0.2 Output 2 |
+  |---|---|---|---|---|
+  | median | 2.40 | 2.72 | 0.15 | 0.12 |
+  | under 1 | 0/20 | 2/20 | 20/20 | 20/20 |
+- Output 2 background: 255 on 20/20.
+- Credits: 42 RETOUCH + 48 BG SWAP = 90.
