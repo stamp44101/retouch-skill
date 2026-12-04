@@ -8,7 +8,7 @@ version: 0.2-proposed
 
 > **v0.2 is a proposal on branch `proposed/v2`, waiting for Pat's yes/no. `main` is still v0.1; `legacy/v1` freezes it.**
 > What v0.2 changes, prompts untouched:
-> 1. **Colour fix.** Originals are Adobe RGB; the models read them as sRGB, so garments came out dull. Convert to sRGB before upload (`to_srgb.py`) and pull the garment colour back to the original after every AI step (`colormatch.py`). Tested on 4 sets × 5 angles: garment ΔE vs original, median 2.4 (legacy) → 0.15 (v0.2), 20/20 under 1.
+> 1. **Colour fix.** The models read every upload as sRGB. Our studio's originals are Adobe RGB, so garments came out dull. `to_srgb.py` reads each file's own ICC profile and only converts when it is not sRGB (any studio, any profile), before upload and pull the garment colour back to the original after every AI step (`colormatch.py`). Tested on 4 sets × 5 angles: garment ΔE vs original, median 2.4 (legacy) → 0.15 (v0.2), 20/20 under 1.
 > 2. **Two outputs.** Output 1 = Photorealistic Studio (the colour-fixed RETOUCH, studio backdrop as shot; refs S6/S22/S27/S33). Output 2 = Retouched Studio, pure white 255, no floor line (refs S9/S15/S20).
 > 3. **Output 2 backdrop.** Same BG SWAP (image + verbatim prompt) with a white backdrop ref, then `whiten_bg.py` lifts the background to 255 (Nano Banana alone tops out at 240–245).
 >
@@ -55,6 +55,7 @@ Name each original's angle by looking at it:
 
 ## Step 1b — sRGB first (always)
 Run `to_srgb.py original.jpg original_srgb.jpg` on every original, and upload the **sRGB** copy as Image 1. Keep the sRGB copy: `colormatch.py` compares against it.
+It decides per file from the embedded profile: already sRGB → copied unchanged; any other profile (Adobe RGB, Display P3, ProPhoto, CMYK …) → converted; no profile → assumed sRGB, copied, with a warning. Check its one-line log for each file.
 
 ## Checkpoint 1 — RETOUCH
 Settings:
@@ -247,7 +248,7 @@ End with one line per angle (pass, or what was fixed), the garment ΔE of both o
 The same files are in `scripts/`.
 
 v0.2 adds four scripts, kept in `scripts/` only (not copied below):
-- `to_srgb.py in.jpg out.jpg`: ICC-aware conversion to sRGB.
+- `to_srgb.py in.jpg out.jpg`: reads the file's ICC profile; converts to sRGB only when needed, otherwise copies unchanged.
 - `colormatch.py original_srgb.jpg in.png out.png`: garment colour back to the original (SegFormer clothes ∩ rembg person mask, Lab quantile match; trims under 8% of the garment left alone).
 - `parse.py`: the SegFormer garment parser colormatch imports.
 - `whiten_bg.py in.png out.png`: background to 255 outside the person matte.
