@@ -15,9 +15,9 @@ Undo = ignore this file. Every variable lives in the sheet's CONFIG tab, not in 
 2. Checkpoint 2, per angle:
    - angle in CONFIG `pose_angles` (Front-Full, 3/4-Side) → NBP re-shoot, light & set + new pose (prompt A)
    - other angle in CONFIG `ckpt2_angles` (Back) → NBP re-shoot, light & set only (prompt A without the pose lines and Image 3, plus "same pose, camera angle and crop")
-   - angle in CONFIG `code_white_angles` (Front-3/4, Close-up) → **no NBP**: Output 1 → `colormatch.py` → `whiten_bg.py`. Reason: on cropped shots NBP zooms out to full body and invents shoes (Blue Julia test 2026-12-05). Free.
+   - **Output 1 cropped (subject touches the bottom edge, no feet) → no NBP**, whatever the angle name: Output 1 → `colormatch.py` → `whiten_bg.py`. Free. On cropped input NBP invents legs and shoes, and with a pose ref it can lengthen or swap the garment (Cocoa Quinn 3/4-Side: midi → floor-length, then → ruffle gown from P24's ref). Check with the matte: bottom row of the subject mask = image bottom → cropped. In the test sets Front-3/4 and Close-up are always cropped; 3/4-Side often is.
 3. `colormatch.py` against the sRGB original, then whiten (CONFIG `after_steps`).
-   Cost per garment: 3 NBP × 2 = 6 credits on top of checkpoint 1.
+   Cost per garment: 2 credits per full-body shot (usually 2–3 per garment) on top of checkpoint 1.
 4. Append one USAGE row per image.
 
 ## Picking a pose (rotation)
@@ -82,3 +82,5 @@ See project doc `claude/retouch-light-pose-tests.md`. 2-step beat one-pass GPT o
 - 9 draft poses: P28, P33, P36, P5, P24, P29 pass; P1, P25, P30 retired (neutral stands, pose did not change from Output 1).
 - Blue Julia full set: Front-Full P7, 3/4-Side P5, Back pass via NBP; Front-3/4 and Close-up fail via NBP (zoom-out + invented shoes) → pass via code white BG. Garment ΔE 0.26–0.63.
 - Shoes that differ between angles come from the original shoot, not from checkpoint 2.
+- Cocoa Quinn full set: Front-Full P22 and Back pass via NBP; 3/4-Side Output 1 was cropped → NBP failed twice (length, then garment swap) → code white. Earlier "passes" of P5/P29 were also on cropped 3/4-Side inputs (legs and shoes invented) and should be re-checked on full-body inputs.
+- Garment ΔE alone does not catch a garment swap (the ruffle gown scored 0.79). QA must also compare the garment's shape and length with Output 1.
