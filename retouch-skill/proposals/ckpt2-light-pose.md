@@ -84,3 +84,11 @@ See project doc `claude/retouch-light-pose-tests.md`. 2-step beat one-pass GPT o
 - Shoes that differ between angles come from the original shoot, not from checkpoint 2.
 - Cocoa Quinn full set: Front-Full P22 and Back pass via NBP; 3/4-Side Output 1 was cropped → NBP failed twice (length, then garment swap) → code white. Earlier "passes" of P5/P29 were also on cropped 3/4-Side inputs (legs and shoes invented) and should be re-checked on full-body inputs.
 - Garment ΔE alone does not catch a garment swap (the ruffle gown scored 0.79). QA must also compare the garment's shape and length with Output 1.
+
+### v2.1 full run (2026-12-14) — all 17 garments
+- Flow: checkpoint 1 unchanged → colormatch (one file at a time) → Front-Full via NBP with a rotated pose → `finish_bg.py` (upper 254 / floor 252 / reflection ~225). Other 4 angles: `whiten254.py`; Close-up then `crop_mouth.py`. Scripts in `proposals/scripts/` (main `scripts/` untouched).
+- Output is the white-with-shadow image only, in BESHER/MASTER layout: `<Garment> [<Character>]/<Garment> - front full-body | 3-4 front | 3-4 45-degree | back | faceless close-up.png`.
+- Garments Amii/Hanna wore before stay on them. Floral Francia has no real model: fallback = Amii Weave image, no swap, no colour fix, NBP on Front-Full only.
+- Pose notes: P28 too weak on long gowns (use P3/P22); P36 weak on the Floral fallback (P33 fixed it). Swimwear can be flagged by the safety filter once; one retry passed.
+- colormatch can break on prints (Serena white flowers → black) → use raw Output 1 on those angles.
+- Cost: 200 credits for 17 garments (12/garment + 2 retries/reruns).
