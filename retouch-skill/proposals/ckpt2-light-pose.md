@@ -23,6 +23,7 @@ Undo = ignore this file. Every variable lives in the sheet's CONFIG tab, not in 
 ## Picking a pose (rotation)
 - Candidates: POSES rows with `status` in CONFIG `use_statuses`, matching `angle`, `garment_fit` fits the garment, and `has_props = no` when CONFIG `block_props = yes`.
 - Drop poses used by the previous `no_repeat_window` garments (USAGE tab). Pick at random from what is left.
+- Pose descriptions must not say anything about hair (no "hair swept back", "hair blowing"): the hairstyle belongs to the character. P7 had "Hair swept back by the movement" and let Hanna's ponytail down (Pink Clara Front-Full); fixed 2026-12-15 to "Her hair keeps exactly the style it has in Image 1, moving only slightly with the stride."
 - New image in the Drive folder with no POSES row → upload to HF, add a `draft` row with a written description; a person sets it to `active`.
 
 ## QA (in addition to the RETOUCH QA)
@@ -30,6 +31,7 @@ Undo = ignore this file. Every variable lives in the sheet's CONFIG tab, not in 
 2. Face, body proportions, garment and shoes = Output 1.
 3. **Nothing from the pose or light refs is worn or held** (seen: feathers + shoulder flower copied from P13).
 4. Garment ΔE vs sRGB original < 1 after colormatch; backdrop 255 after whiten.
+5. **Hairstyle = the character sheet, in every angle** (loose vs tied, length, parting). Checkpoint 1 now and then copies the original model's ponytail (seen 1 in 68: White Julia Front-3/4, Claire) → rerun that angle (2 credits). Not fixed in Pat's prompt on purpose: rare, QA catches it.
 
 ## Prompt A (nano_banana_pro, medias `image_references` = [Output 1, LIGHT & SET ref, POSE photo])
 ```
