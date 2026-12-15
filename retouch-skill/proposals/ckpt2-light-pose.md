@@ -24,6 +24,7 @@ Undo = ignore this file. Every variable lives in the sheet's CONFIG tab, not in 
 - Candidates: POSES rows with `status` in CONFIG `use_statuses`, matching `angle`, `garment_fit` fits the garment, and `has_props = no` when CONFIG `block_props = yes`.
 - Drop poses used by the previous `no_repeat_window` garments (USAGE tab). Pick at random from what is left.
 - Pose descriptions must not say anything about hair (no "hair swept back", "hair blowing"): the hairstyle belongs to the character. P7 had "Hair swept back by the movement" and let Hanna's ponytail down (Pink Clara Front-Full); fixed 2026-12-15 to "Her hair keeps exactly the style it has in Image 1, moving only slightly with the stride."
+  - Fix works on NB3. On NBP the ponytail still came down twice, even with "ignore its person, hair, …" on Image 3, so NBP seems to take the hair from the P7 photo: with NBP, don't pick P7 for characters with tied hair (Hanna).
 - New image in the Drive folder with no POSES row → upload to HF, add a `draft` row with a written description; a person sets it to `active`.
 
 ## QA (in addition to the RETOUCH QA)
